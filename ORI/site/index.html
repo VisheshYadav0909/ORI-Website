@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=1440" />
+  <title>ORI | The AI that pays attention</title>
+  <meta name="description" content="ORI notices what you need before you ask, then quietly moves first." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23030304'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff2a1f'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=mx5yffwt" />
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="loader"><span class="mono" data-scramble>INITIALISING ORI</span></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">ORI<span class="dot"></span></a>
+    <nav class="links mono">
+      <a href="#manifesto" data-say="This is my manifesto. I don’t wait for a prompt."><span class="sw">MANIFESTO</span></a>
+      <a href="#senses" data-say="These are my senses. What I’m noticing, right now."><span class="sw">SENSES</span></a>
+      <a href="#method" data-say="This is how I work. Quietly, and one step ahead."><span class="sw">METHOD</span></a>
+      <a href="#privacy" data-say="Your privacy. Everything stays on your device."><span class="sw">PRIVACY</span></a>
+    </nav>
+    <a class="pill-cta" href="#join">Join the waitlist <span class="arrow">↗</span></a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="grid"><i style="left:calc(120 * var(--u))"></i><i style="left:calc(240 * var(--u))"></i><i style="left:calc(360 * var(--u))"></i><i style="left:calc(480 * var(--u))"></i><i style="left:calc(600 * var(--u))"></i><i style="left:calc(720 * var(--u))"></i><i style="left:calc(840 * var(--u))"></i><i style="left:calc(960 * var(--u))"></i><i style="left:calc(1080 * var(--u))"></i><i style="left:calc(1200 * var(--u))"></i><i style="left:calc(1320 * var(--u))"></i></div>
+    <div class="ticks"><i class="l" style="top:calc(200 * var(--u))"></i><i class="" style="top:calc(220 * var(--u))"></i><i class="" style="top:calc(240 * var(--u))"></i><i class="" style="top:calc(260 * var(--u))"></i><i class="" style="top:calc(280 * var(--u))"></i><i class="l" style="top:calc(300 * var(--u))"></i><i class="" style="top:calc(320 * var(--u))"></i><i class="" style="top:calc(340 * var(--u))"></i><i class="" style="top:calc(360 * var(--u))"></i><i class="" style="top:calc(380 * var(--u))"></i><i class="l" style="top:calc(400 * var(--u))"></i><i class="" style="top:calc(420 * var(--u))"></i><i class="" style="top:calc(440 * var(--u))"></i><i class="" style="top:calc(460 * var(--u))"></i><i class="" style="top:calc(480 * var(--u))"></i><i class="l" style="top:calc(500 * var(--u))"></i><i class="" style="top:calc(520 * var(--u))"></i><i class="" style="top:calc(540 * var(--u))"></i><i class="" style="top:calc(560 * var(--u))"></i><i class="" style="top:calc(580 * var(--u))"></i><i class="l" style="top:calc(600 * var(--u))"></i><i class="" style="top:calc(620 * var(--u))"></i><i class="" style="top:calc(640 * var(--u))"></i><i class="" style="top:calc(660 * var(--u))"></i><i class="" style="top:calc(680 * var(--u))"></i><i class="l" style="top:calc(700 * var(--u))"></i><i class="" style="top:calc(720 * var(--u))"></i><i class="" style="top:calc(740 * var(--u))"></i></div>
+    <div class="backdrop-word">ATTENTION</div>
+    <div class="red-glow"></div>
+    <canvas id="stage"></canvas>
+    <div class="fade"></div>
+    <div class="scan"><span class="mono red" id="scanval">SCANNING&nbsp;&nbsp;0.92</span></div>
+
+    <div class="glass g-attn">
+      <p class="mono label">ATTENTION</p>
+      <p class="g-status">● <span id="status">Focused</span></p>
+      <div class="bars"><b class="dim" style="height:calc(10 * var(--u))"></b><b class="dim" style="height:calc(18 * var(--u))"></b><b class="dim" style="height:calc(14 * var(--u))"></b><b class="dim" style="height:calc(26 * var(--u))"></b><b class="dim" style="height:calc(22 * var(--u))"></b><b class="dim" style="height:calc(34 * var(--u))"></b><b class="dim" style="height:calc(28 * var(--u))"></b><b class="dim" style="height:calc(40 * var(--u))"></b><b class="dim" style="height:calc(30 * var(--u))"></b><b class="" style="height:calc(24 * var(--u))"></b><b class="" style="height:calc(36 * var(--u))"></b><b class="" style="height:calc(44 * var(--u))"></b></div>
+    </div>
+    <div class="glass greet" id="greet" aria-live="polite"><p class="mono red label">ORI&nbsp;&nbsp;SAYS</p><p class="g-line" id="greetText"></p></div>
+    <div class="glass g-next">
+      <p class="mono label">NEXT MOVE</p>
+      <p class="g-title">Hold notifications<br />until you surface.</p>
+    </div>
+
+    <h1><span>The AI that</span><br /><span>pays </span><em class="serif red">attention.</em></h1>
+    <p class="lede">ORI notices what you need before you ask, then quietly moves first.</p>
+    <a class="btn-red" id="cta" href="#join">Meet ORI <span>→</span></a>
+    <span class="mono hint">MOVE YOUR CURSOR</span>
+    <span class="mono vert">V0.1&nbsp;&nbsp;/&nbsp;&nbsp;PRIVATE BETA&nbsp;&nbsp;/&nbsp;&nbsp;2026</span>
+  </section>
+
+  <section class="signals" id="senses">
+    <div class="grid"><i style="left:calc(120 * var(--u))"></i><i style="left:calc(240 * var(--u))"></i><i style="left:calc(360 * var(--u))"></i><i style="left:calc(480 * var(--u))"></i><i style="left:calc(600 * var(--u))"></i><i style="left:calc(720 * var(--u))"></i><i style="left:calc(840 * var(--u))"></i><i style="left:calc(960 * var(--u))"></i><i style="left:calc(1080 * var(--u))"></i><i style="left:calc(1200 * var(--u))"></i><i style="left:calc(1320 * var(--u))"></i></div>
+    <div class="s-glow"></div>
+    <svg class="signal" viewBox="0 0 1440 900" aria-hidden="true">
+      <defs><filter id="sigBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" /></filter></defs>
+      <path id="sigPath" d="M 1000 214 C 1150 214, 1230 250, 1210 312 C 1188 378, 980 352, 700 356 C 430 360, 270 352, 264 418" />
+      <path id="sigGlowBlur" d="M 1000 214 C 1150 214, 1230 250, 1210 312 C 1188 378, 980 352, 700 356 C 430 360, 270 352, 264 418" />
+      <path id="sigGlow" d="M 1000 214 C 1150 214, 1230 250, 1210 312 C 1188 378, 980 352, 700 356 C 430 360, 270 352, 264 418" />
+      <g id="sigStart"><circle class="s-core" cx="1000" cy="214" r="4" /><circle class="s-ring" cx="1000" cy="214" r="4" /></g>
+      <circle id="sigDot" cx="1000" cy="214" r="3.5" />
+      <text class="s-lbl" x="1016" y="200">SIGNAL / GAZE</text>
+    </svg>
+    <p class="mono red tag">[02]&nbsp;&nbsp;SENSES</p>
+    <h2>What ORI is noticing,<br /><em class="serif">right now.</em></h2>
+    <div class="cards">
+      <article class="glass card">
+        <p class="mono red label">01&nbsp;&nbsp;GAZE</p>
+        <p class="c-big">Looking at: this sentence</p>
+        <p class="mono muted coords" id="focus">X 0.42&nbsp;&nbsp;&nbsp;Y -0.18</p>
+      </article>
+      <article class="glass card">
+        <p class="mono red label">02&nbsp;&nbsp;MEMORY</p>
+        <ul class="mem">
+          <li><b>Mum’s birthday</b><span>Friday</span></li>
+          <li><b>The Q3 deck</b><span>Opened 3 times</span></li>
+          <li><b>Oat flat white</b><span>Every morning</span></li>
+          <li class="faded"><b>Dentist</b><span>Rebook, not urgent</span></li>
+        </ul>
+        <p class="serif muted forget">Forgetting “Dentist” as asked.</p>
+      </article>
+      <article class="glass card">
+        <p class="mono red label">03&nbsp;&nbsp;NEXT MOVE</p>
+        <button class="toggle on" aria-label="Hold notifications" onclick="this.classList.toggle('on')"><i></i></button>
+        <p class="c-head">Hold notifications<br />until you surface.</p>
+        <div class="progress"><i></i></div>
+        <p class="mono muted p-l">FOCUS SESSION</p><p class="mono p-r">1H 34M</p>
+      </article>
+    </div>
+    <canvas class="radar3d" id="radar" aria-label="ORI gaze radar"></canvas>
+  </section>
+
+  <section class="statement" id="manifesto">
+    <div class="grid"><i style="left:calc(120 * var(--u))"></i><i style="left:calc(240 * var(--u))"></i><i style="left:calc(360 * var(--u))"></i><i style="left:calc(480 * var(--u))"></i><i style="left:calc(600 * var(--u))"></i><i style="left:calc(720 * var(--u))"></i><i style="left:calc(840 * var(--u))"></i><i style="left:calc(960 * var(--u))"></i><i style="left:calc(1080 * var(--u))"></i><i style="left:calc(1200 * var(--u))"></i><i style="left:calc(1320 * var(--u))"></i></div>
+    <p class="mono red tag">[03]&nbsp;&nbsp;MANIFESTO</p>
+    <h2 class="serif big-serif">It doesn’t wait<br />for a prompt.</h2>
+    <p class="st-body">Most AI sits still until you type. ORI reads the room and moves first, then gets out of your way.</p>
+    <div class="acc" id="method">
+      <details open><summary><span class="mono n">01</span><span class="t">Gaze-aware</span><span class="pm"></span></summary><p>Look away and it holds the thought. Look back and it picks up mid-sentence.</p></details>
+      <details><summary><span class="mono n">02</span><span class="t">Memory with manners</span><span class="pm"></span></summary><p>It remembers what matters to you, and forgets the moment you ask it to.</p></details>
+      <details><summary><span class="mono n">03</span><span class="t">Moves first</span><span class="pm"></span></summary><p>It prepares the next step before you reach for it, then steps aside.</p></details>
+      <details><summary><span class="mono n">04</span><span class="t">Private by design</span><span class="pm"></span></summary><p>Everything it learns stays on your device. No cloud logs, ever.</p></details>
+    </div>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <i class="rays"></i><i class="ring c1"></i><i class="ring c2"></i><i class="ring c3"></i><i class="ring c4"></i>
+    <svg class="plinks" id="privLinks" aria-hidden="true"><path class="ln l1"/><path class="ln l2"/><path class="ln l3"/></svg>
+    <div class="waves" id="privWaves"></div>
+    <div class="orb"></div>
+    <canvas class="lock3d" id="lock3d" aria-hidden="true"></canvas>
+    <p class="mono red tag-c">[04]&nbsp;&nbsp;PRIVACY</p>
+    <span class="mono chip k1"><b class="led"></b>NO CLOUD LOGS</span>
+    <span class="mono chip k2"><b class="led"></b>YOU HOLD THE KEY</span>
+    <span class="mono chip k3"><b class="led"></b>DELETE ANYTHING, ANYTIME</span>
+    <h2 class="ondev">On-device. <em class="serif red">Always.</em></h2>
+  </section>
+
+  <section class="cta" id="join">
+    <div class="c-glow"></div>
+    <div class="sphere"></div>
+    <p class="mono red tag-c2">PRIVATE BETA&nbsp;&nbsp;/&nbsp;&nbsp;INVITES GO OUT IN WAVES</p>
+    <h2 class="seen">Be <em class="serif">seen</em> first.</h2>
+    <form class="wait" onsubmit="event.preventDefault(); this.querySelector('button').firstChild.textContent='You are on the list ';">
+      <input type="email" required placeholder="you@domain.com" aria-label="Email address" />
+      <button type="submit">Join the waitlist <span>→</span></button>
+    </form>
+    <p class="note">One email when it is your turn. Nothing else.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="f-brand">ORI<span class="dot"></span></div>
+    <p class="serif muted f-tag">An AI that pays attention.</p>
+    <nav class="mono f-col1"><a href="#manifesto"><span class="sw">[01] MANIFESTO</span></a><a href="#senses"><span class="sw">[02] SENSES</span></a><a href="#method"><span class="sw">[03] METHOD</span></a><a href="#privacy"><span class="sw">[04] PRIVACY</span></a></nav>
+    <nav class="mono f-col2"><a href="#"><span class="sw">X / TWITTER</span></a><a href="#"><span class="sw">INSTAGRAM</span></a><a href="#"><span class="sw">LINKEDIN</span></a><a href="#"><span class="sw">YOUTUBE</span></a></nav>
+    <p class="mono muted credit">3D model based on <a href="https://sketchfab.com/3d-models/portrait-from-the-future-c6bfb46214b44ccb96b36da771caf515" target="_blank" rel="noopener">“Portrait From The Future”</a> by <a href="https://sketchfab.com/Quickhatch_art" target="_blank" rel="noopener">Quickhatch_art</a>, licensed under <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <p class="mono muted copy">© <span id="year">2026</span> ORI, CREATED BY VISHESH YADAV</p>
+    <a class="mono top" href="#top">BACK TO TOP&nbsp;&nbsp;↑</a>
+  </footer>
+  <script type="module" src="main.js?v=mx5yffwt"></script>
+</body>
+</html>

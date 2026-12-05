@@ -1,0 +1,28 @@
+ORI Website - The AI that pays attention
+================================
+
+HOW TO RUN (any Windows PC, nothing to install)
+1. Copy or unzip this whole ORI folder onto the computer.
+2. Make sure the computer is connected to the internet (ORI's 3D engine loads online).
+3. Double-click "Open ORI.cmd".
+4. The website opens in your browser. Keep the black window open while you use it.
+   Close the black window to stop the site.
+
+OTHER WAY (VS Code)
+- Open the "site" folder in VS Code, install the "Live Server" extension,
+  right-click index.html and choose "Open with Live Server".
+
+DO NOT double-click index.html directly: browsers block the 3D model that way,
+so ORI will not appear.
+
+WHAT IS IN THIS FOLDER
+- Open ORI.cmd   : starts the website
+- serve.ps1      : the small web server Open ORI.cmd uses (PowerShell, built into Windows)
+- site\          : the website (index.html, styles.css, main.js, assets with 3D models and fonts)
+- site\blender\ and assets\*.blend : Blender files, only needed to edit the 3D models
+- source-model\  : the original 3D model and its licence
+- backup\        : an older copy (optional)
+
+CREDIT (must stay)
+3D model based on "Portrait From The Future" by Quickhatch_art, licensed under CC BY 4.0
+https://sketchfab.com/3d-models/portrait-from-the-future-c6bfb46214b44ccb96b36da771caf515
