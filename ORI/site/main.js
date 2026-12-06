@@ -183,8 +183,15 @@ async function greet() {
   await wait(900);
   nod = 1; setStatus('Hello'); excite = 0.6;
   box.classList.add('show');
-  speak('Hi, I\u2019m ORI.');
-  await type('Hi, I\u2019m ORI.');
+  // speak('Hi, I\u2019m ORI.');
+  // await type('Hi, I\u2019m ORI.');
+  let hello = 'Hi, I\u2019m ORI.';
+  try{
+    const res = await fetch('/greeting');
+    if (res.ok) hello = await res.text();
+  }catch (e) {}
+  speak(hello);
+  await type(hello);
   await wait(1300);
   await type('I notice things.');
   await wait(1300);
