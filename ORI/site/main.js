@@ -187,7 +187,7 @@ async function greet() {
   // await type('Hi, I\u2019m ORI.');
   let hello = 'Hi, I\u2019m ORI.';
   try{
-        // const res = await fetch('/hello/ali');
+        // const res = await fetch("/mood");
     const person = prompt("whats ur name") || "friend";
     const res = await fetch("/hello/" + encodeURIComponent(person));
     if (res.ok) hello = await res.text();
