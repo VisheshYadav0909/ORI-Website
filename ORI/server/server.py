@@ -2,9 +2,11 @@ from flask import Flask
 
 app = Flask(__name__, static_folder="../site", static_url_path="")
 
+name = "vishesh"
+
 @app.route("/greeting")
 def greeting():
-    return "hii,im ORI, your personal AI agent."
+    return f"hii {name},im ORI, your personal AI agent."
 
 @app.route("/about")
 def about():
@@ -13,6 +15,10 @@ def about():
 @app.route("/mood")
 def mood():
     return "curious to know more"
+
+@app.route("/hello/<name>")
+def hello(name):
+    return f"hi {name}"
 
 @app.route("/")
 def home():
